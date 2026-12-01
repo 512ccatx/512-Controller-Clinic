@@ -5,7 +5,6 @@ document.addEventListener("DOMContentLoaded", function () {
        { name: "Services & Repairs", url: "services.html" },
        { name: "Core Exchange", url: "core-exchange.html" },
        { name: "Request Service", url: "request.html" },
-       { name: "Sell / Trade-In", url: "sell.html" },
       { name: "Articles", url: "articles.html" },
        { name: "Gallery", url: "gallery.html" },
        { name: "Warranty", url: "warranty.html" },
