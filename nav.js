@@ -12,13 +12,23 @@ document.addEventListener("DOMContentLoaded", function () {
        { name: "DIY / Parts", url: "diy-resources.html" },
        { name: "Contact Us", url: "contact.html" }
    ];
-   // 2. Detect the current page so we can auto-highlight the active link
-   const currentPage = window.location.pathname.split("/").pop() || "index.html";
-   // Build the <li> links
-   const linksHTML = navItems.map(item => {
-       const isActive = (currentPage === item.url) ? ' class="active"' : '';
-       return `<li><a href="${item.url}"${isActive}>${item.name}</a></li>`;
-   }).join("");
+
+   
+// 2. Detect the current page (works with or without .html)
+const cleanPath = window.location.pathname
+    .replace(/\/$/, "")       // Remove trailing slash if present
+    .split("/")
+    .pop()
+    .replace(".html", "") || "index";
+
+// Build the <li> links
+const linksHTML = navItems.map(item => {
+    const cleanItemUrl = item.url.replace(".html", "");
+    const isActive = (cleanPath === cleanItemUrl) ? ' class="active"' : '';
+    return `<li><a href="${item.url}"${isActive}>${item.name}</a></li>`;
+}).join("");
+
+   
    // 3. Inject the header into the page
    const headerElement = document.getElementById("site-header");
    if (!headerElement) return;
