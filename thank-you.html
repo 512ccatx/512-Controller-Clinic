@@ -59,18 +59,22 @@
 <script>
   
 // --- Dynamic Name Logic ---
-document.addEventListener("DOMContentLoaded", function() {
-  // Check if a name was saved in the browser from the request page
-  var storedName = sessionStorage.getItem("customerName");
   
-  if (storedName) {
-    // Inject the name with a space and comma (e.g., ", John")
-    document.getElementById("dynamic-name").textContent = ", " + storedName;
-    
-    // Clear it so it doesn't show up forever if they refresh
-    sessionStorage.removeItem("customerName");
-  }
+document.addEventListener("DOMContentLoaded", function() {
+ var storedName = sessionStorage.getItem("customerName");
+ if (storedName) {
+   
+   // Grab only the first word (first name)
+   
+   var firstName = storedName.trim().split(/\s+/)[0];
+   document.getElementById("dynamic-name").textContent = ", " + firstName;
+   
+   // Clear it so it doesn't show up forever if they refresh
+   
+   sessionStorage.removeItem("customerName");
+ }
 });
+  
 </script>
 
   <script src="weather.js"></script>
