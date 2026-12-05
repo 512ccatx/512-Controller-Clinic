@@ -676,6 +676,40 @@ window.addEventListener('click', function(event) {
         }
     }
     
+    document.getElementById('repairForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    // Save customer's name for thank-you.html
+    const nameInput = document.getElementById('name').value.trim();
+    if (nameInput) {
+        sessionStorage.setItem('customerName', nameInput);
+    }
+
+    try {
+        const response = await fetch(form.action, {
+            method: form.method,
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+            window.location.href = 'thank-you.html';
+        } else {
+            alert('There was a problem submitting your request. Please try again or email 512ccatx@gmail.com.');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Request';
+        }
+    } catch (error) {
+        alert('Network error. Please check your connection and try again.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Request';
+    }
+});
+    
     </script>
     
 <script src="nav.js"></script>
