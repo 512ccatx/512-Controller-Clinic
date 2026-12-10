@@ -809,6 +809,12 @@ window.addEventListener('click', function(event) {
     if (nameInput) {
         sessionStorage.setItem('customerName', nameInput);
     }
+    
+        // Save delivery method for thank-you.html
+    const deliveryInput = document.querySelector('input[name="delivery_method"]:checked');
+    if (deliveryInput) {
+        sessionStorage.setItem('deliveryMethod', deliveryInput.value);
+    }
 
     try {
         const response = await fetch(form.action, {
