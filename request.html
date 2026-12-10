@@ -128,6 +128,45 @@
         .text-red { color: #f87171; }
         .text-yellow { color: #facc15; }
         .text-blue { color: #0ea5e9; }
+        
+        .submit-estimate-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .estimate-box {
+            background: #141a24;
+            border: 1px solid #0ea5e9;
+            border-radius: 6px;
+            padding: 10px 16px;
+            text-align: right;
+            min-width: 190px;
+        }
+        .estimate-label {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+        }
+        .estimate-amount {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #4ade80;
+            line-height: 1.2;
+            margin-top: 2px;
+        }
+        .estimate-note {
+            display: block;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            font-style: italic;
+        }
+
     </style>
 </head>
 
@@ -416,7 +455,18 @@
 </div>
 
 
-            <button type="submit" class="btn">Send Request</button>
+
+            <div class="submit-estimate-row">
+                <button type="submit" class="btn" style="margin: 0;">Send Request</button>
+                <div class="estimate-box">
+                    <span class="estimate-label">Est. Total (w/ Tax)</span>
+                    <span id="estimateDisplay" class="estimate-amount">$0.00</span>
+                    <span id="estimateNote" class="estimate-note">Subject to final quote</span>
+                </div>
+                <input type="hidden" id="estimated_total" name="estimated_total" value="$0.00">
+            </div>
+
+           
         </form>
     </div>
 </main>
@@ -528,6 +578,78 @@ window.addEventListener('click', function(event) {
         if (block) block.remove();
     }
 
+    // --- LIVE PRICE ESTIMATOR (+10% TAX / BUFFER) ---
+    function calculateEstimate() {
+        const blocks = document.querySelectorAll('#controllers-container .controller-block');
+        const numControllers = blocks.length || 1;
+        let subtotal = 0;
+        let hasCustomQuote = false;
+
+        // 1. Services (multiplied by number of controllers)
+        document.querySelectorAll('input[name="service_type"]:checked').forEach(cb => {
+            if (cb.value === 'TMR Install') subtotal += 45 * numControllers;
+            else if (cb.value === 'Repair') subtotal += 25 * numControllers;
+            else if (cb.value === 'Battery Test') subtotal += 5 * numControllers;
+            else if (cb.value === 'Modification' || cb.value === 'Custom Build' || cb.value === 'Other') {
+                hasCustomQuote = true;
+            }
+        });
+
+        // 2. Aftermarket / 3rd-Party Surcharge (+$20 per aftermarket controller)
+        blocks.forEach(block => {
+            const aftermarket = block.querySelector('input[value="Aftermarket (+$20)"]:checked');
+            if (aftermarket) subtotal += 20;
+        });
+
+        // 3. Delivery Method
+        const delivery = document.querySelector('input[name="delivery_method"]:checked');
+        if (delivery) {
+            if (delivery.value === 'Mail-In') subtotal += 7.50;
+            else if (delivery.value === 'Shipping-Label') subtotal += 15;
+            else if (delivery.value === 'Request-Box') subtotal += 40;
+        }
+
+        // 4. Rental Controller ($10 each)
+        const rental = document.querySelector('input[name="rental_controller"]:checked');
+        if (rental) {
+            const qtyInput = document.getElementById('rental_quantity');
+            const qty = (qtyInput && !qtyInput.disabled) ? (parseInt(qtyInput.value, 10) || 1) : 1;
+            subtotal += 10 * qty;
+        }
+
+        // 5. Rush Service (+$50)
+        const rush = document.querySelector('input[name="turnaround"][value="Rush Service (+$50)"]:checked');
+        if (rush) subtotal += 50;
+
+        // 6. Apply +10% buffer
+        const total = subtotal * 1.10;
+        const displayEl = document.getElementById('estimateDisplay');
+        const noteEl = document.getElementById('estimateNote');
+        const hiddenEl = document.getElementById('estimated_total');
+
+        let displayText = `$${total.toFixed(2)}`;
+        if (subtotal === 0 && hasCustomQuote) {
+            displayText = 'Custom Quote';
+            noteEl.textContent = 'Priced after review';
+        } else if (hasCustomQuote) {
+            displayText = `$${total.toFixed(2)}+`;
+            noteEl.textContent = '+ custom mod/build parts';
+        } else {
+            noteEl.textContent = 'Subject to final quote';
+        }
+
+        displayEl.textContent = displayText;
+        hiddenEl.value = displayText;
+    }
+
+    // Recalculate whenever any form field changes
+    document.getElementById('repairForm').addEventListener('change', calculateEstimate);
+    document.getElementById('repairForm').addEventListener('input', calculateEstimate);
+    document.addEventListener('DOMContentLoaded', calculateEstimate);
+
+
+
+    
     // --- UNIVERSAL SONY CONTROLLER IDENTIFIER ---
 
     function updateDescriptionBox(text, index) {
