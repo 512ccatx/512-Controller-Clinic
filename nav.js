@@ -57,6 +57,19 @@ const linksHTML = navItems.map(item => {
        link.addEventListener("click", function () {
            mainNav.classList.remove("open");
            menuToggle.innerHTML = "&#9776;";
-       });
+       
+      // Close navigation menu when clicking outside of it
+document.addEventListener('click', function (event) {
+    if (
+        mainNav.classList.contains('open') &&
+        !mainNav.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ) {
+        mainNav.classList.remove('open');
+        menuToggle.innerHTML = '&#9776;';
+    }
+});
+      
+      });
    });
 });
