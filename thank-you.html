@@ -46,6 +46,20 @@
     margin: 0;
     font-style: italic;
   }
+  .map-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 16px;
+    background-color: #0ea5e9;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: bold;
+  }
+  .map-btn:hover {
+    background-color: #0284c7;
+  }
 </style>
 </head>
 
@@ -57,7 +71,7 @@
   <div class="container">
     <section class="hero">
       <h1>Thank you<span id="dynamic-name"></span>!</h1>
-      <p>We have successfully received your service request. I will review your controller details and email you a personalized quote and shipping instructions within 24 hours.</p>
+      <p>We have successfully received your service request. We will review your controller details and email you a personalized quote and next steps within 24 hours.</p>
 
       <!-- MAIL-IN SHIPPING ADDRESS (Only appears if Mail-In was selected) -->
       <div id="shipping-box" class="shipping-box" style="display: none;">
@@ -68,6 +82,18 @@
           Austin, TX 78717
         </p>
         <p class="shipping-note">Please include a note inside the box with your name and email address so we can match it to your ticket.</p>
+      </div>
+
+      <!-- LOCAL DROP-OFF ADDRESS (Only appears if Drop-Off was selected) -->
+      <div id="dropoff-box" class="shipping-box" style="display: none;">
+        <h3>Local Drop-Off Location (By Appointment)</h3>
+        <p class="shipping-address">
+          H-E-B<br>
+          11521 RM-620<br>
+          Austin, TX 78726
+        </p>
+        <p class="shipping-note">All local drop-offs are arranged by appointment. I will reach out within 24 hours with available times.</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=11521+RM-620+Austin+TX+78726" target="_blank" rel="noopener noreferrer" class="map-btn">Open in Google Maps</a>
       </div>
 
       <div class="btn-group">
@@ -99,7 +125,7 @@
 <script src="nav.js"></script>
 
 <script>
-// --- Dynamic First Name & Conditional Shipping Address ---
+// --- Dynamic First Name & Conditional Delivery Address ---
 document.addEventListener("DOMContentLoaded", function() {
   var storedName = sessionStorage.getItem("customerName");
   if (storedName) {
@@ -108,9 +134,11 @@ document.addEventListener("DOMContentLoaded", function() {
     sessionStorage.removeItem("customerName");
   }
 
-  var deliveryMethod = sessionStorage.getItem("deliveryMethod");
-  if (deliveryMethod === "Mail-In") {
+  var deliveryMethod = (sessionStorage.getItem("deliveryMethod") || "").trim().toLowerCase();
+  if (deliveryMethod.includes("mail-in") || deliveryMethod === "mail in") {
     document.getElementById("shipping-box").style.display = "block";
+  } else if (deliveryMethod.includes("drop")) {
+    document.getElementById("dropoff-box").style.display = "block";
   }
   sessionStorage.removeItem("deliveryMethod");
 });
