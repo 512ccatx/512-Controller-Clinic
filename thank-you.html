@@ -71,7 +71,7 @@
   <div class="container">
     <section class="hero">
       <h1>Thank you<span id="dynamic-name"></span>!</h1>
-      <p>We have successfully received your service request. We will review your controller details and email you a personalized quote and next steps within 24 hours.</p>
+      <p>We have successfully received your service request. I will review your controller details and email you a personalized quote and next steps within 24 hours.</p>
 
       <!-- MAIL-IN SHIPPING ADDRESS (Only appears if Mail-In was selected) -->
       <div id="shipping-box" class="shipping-box" style="display: none;">
@@ -93,7 +93,7 @@
           Austin, TX 78726
         </p>
         <p class="shipping-note">All local drop-offs are arranged by appointment. I will reach out within 24 hours with available times.</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=11521+RM-620+Austin+TX+78726" target="_blank" rel="noopener noreferrer" class="map-btn">Open in Google Maps</a>
+        <a id="heb-map-link" href="https://www.google.com/maps/search/?api=1&query=11521+RM-620+Austin+TX+78726" target="_blank" rel="noopener noreferrer" class="map-btn">Open in Maps</a>
       </div>
 
       <div class="btn-group">
@@ -125,7 +125,7 @@
 <script src="nav.js"></script>
 
 <script>
-// --- Dynamic First Name & Conditional Delivery Address ---
+// --- Dynamic First Name, Conditional Delivery Box & Native Map Link ---
 document.addEventListener("DOMContentLoaded", function() {
   var storedName = sessionStorage.getItem("customerName");
   if (storedName) {
@@ -141,6 +141,22 @@ document.addEventListener("DOMContentLoaded", function() {
     document.getElementById("dropoff-box").style.display = "block";
   }
   sessionStorage.removeItem("deliveryMethod");
+
+  // Point the drop-off map button to the device's native maps app
+  var mapLink = document.getElementById("heb-map-link");
+  if (mapLink) {
+    var addressQuery = encodeURIComponent("H-E-B, 11521 RM-620, Austin, TX 78726");
+    var ua = navigator.userAgent || "";
+    var isApple = /iPhone|iPad|iPod|Macintosh/i.test(ua);
+    var isAndroid = /Android/i.test(ua);
+
+    if (isApple) {
+      mapLink.href = "https://maps.apple.com/?q=" + addressQuery;
+    } else if (isAndroid) {
+      mapLink.href = "geo:0,0?q=" + addressQuery;
+      mapLink.removeAttribute("target");
+    }
+  }
 });
 </script>
 
