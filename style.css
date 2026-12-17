@@ -40,6 +40,7 @@ h1, h2, h3, h4 {
 }
 h1 { font-size: 2.8rem; }
 h2 { font-size: 2.2rem; text-align: center; margin-bottom: 40px; }
+h1.page-title { font-size: 2.2rem; text-align: center; margin-bottom: 40px; }
 h3 { font-size: 1.5rem; }
 p { margin-bottom: 20px; }
 /* =========================================
@@ -157,6 +158,7 @@ header nav a:hover, header nav a.active {
    display: flex;
    gap: 15px;
    justify-content: center;
+   flex-wrap: wrap;
    margin-top: 20px;
 }
 .center-btn-wrap {
@@ -469,4 +471,65 @@ footer a:hover { color: #f5f5f5; }
 #mainNav ul li a {
     padding: 8px 16px;
     font-size: 0.95rem;
+}
+
+/* =========================================
+  11. HERO TRUST STRIP & UTILITIES
+  ========================================= */
+.hero-stats {
+   margin-bottom: 28px;
+}
+.trust-strip {
+   display: flex;
+   justify-content: center;
+   flex-wrap: wrap;
+   gap: 12px 24px;
+   margin: 18px 0 26px 0;
+   font-size: 0.95rem;
+   font-weight: bold;
+   color: #4ade80;
+}
+.trust-strip span {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+}
+.hero-sub-link {
+   margin-top: 14px;
+   margin-bottom: 0;
+   font-size: 0.98rem;
+   color: #cbd5e1;
+}
+.hero-sub-link a {
+   color: #4ade80;
+   font-weight: bold;
+   text-decoration: underline;
+}
+.core-breakdown {
+   width: 100%;
+   max-width: 480px;
+   margin: 25px auto 0 auto;
+   border-collapse: collapse;
+   background: #1a1a1a;
+   border: 1px solid #334155;
+   border-radius: 8px;
+   overflow: hidden;
+}
+.core-breakdown th, .core-breakdown td {
+   padding: 10px 14px;
+   border-bottom: 1px solid #2d3748;
+   text-align: left;
+   font-size: 0.95rem;
+}
+.core-breakdown th {
+   background: #141a24;
+   color: var(--neon-blue);
+   font-size: 0.85rem;
+   text-transform: uppercase;
+   letter-spacing: 0.4px;
+}
+.core-breakdown tr:last-child td {
+   border-bottom: none;
+   font-weight: bold;
+   color: #4ade80;
 }
